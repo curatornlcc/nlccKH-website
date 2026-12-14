@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高雄新生命靈糧堂</title>
+<meta name="claude:search" content="一個教會資訊統整網站，集中近期活動、聚會與小組時間、主日直播、奉獻資訊與回填表、事工與相關單位、聯絡方式和社群連結。版面以象牙沙色為底，搭配陶土棕、霧藍和鼠尾草綠的圓角資訊卡，標題使用圓潤可愛的字體。類似教會官網或聚會資訊一頁式網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE joyful, bright "dopamine" pastel, still clear to read
+   IDEA a set of candy-coloured printed labels, each card its own pastel with a matching ink
+   PICTURE no illustration; four large pastel info tiles carry the first screen
+   COLOUR ivory sand #E4D6C5 ground, burnt sienna #984216 accent, stormy sky #78898F, sage green #8D957E
+   TYPE Huninn (rounded, friendly) for headings + Noto Sans TC for text
+   LAYOUT full-bleed scene with title in the sky's quiet corner and a service card; phone: title, scene, card */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e8,#1f1c1a);--ink:light-dark(#2f2a26,#efe5d8);--soft:light-dark(#625a53,#c2b8ad);--teal:light-dark(#5f7177,#a9bcc2);--teal2:light-dark(#8d957e,#4d5444);--peach:light-dark(#e4d6c5,#2d2824);--peach2:light-dark(#efe6da,#26221f);--lime:light-dark(#dfe2d6,#252821);--pink:light-dark(#dbe2e4,#22272a);--blue:light-dark(#e9dccb,#2a2522);--red:light-dark(#984216,#e0956a);--line:light-dark(#ddd0bf,#3a3430);--card:light-dark(#fbf7f1,#2c2724);--sky1:light-dark(#e4d6c5,#151229);--sky2:light-dark(#f6f0e8,#2b2347);--sun:light-dark(#984216,#f7eccc);--far:light-dark(#8d957e,#2c2a45);--mid:light-dark(#78898f,#221f36);--near:light-dark(#4f5a5e,#171513);--wall:light-dark(#ffffff,#e6dfd6);--wallS:light-dark(#f4e6d4,#a99f99);--win:light-dark(#78898f,#ffd27a);--star:light-dark(transparent,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Huninn","Noto Sans TC",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--soft);max-width:38em;font-size:17px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand .lg{height:40px;width:auto}.lgL{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lgD{display:none}:root:not([data-theme=light]) .lgL{display:block}}
+:root[data-theme=dark] .lgD{display:none}:root[data-theme=dark] .lgL{display:block}
+.links{display:flex;gap:4px;flex-wrap:wrap;overflow-x:auto}
+.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+.links a:hover,.links a:focus-visible{background:var(--peach)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{position:relative;background:var(--sky2);overflow:hidden}
+.scene{display:block;width:100%;height:clamp(300px,52vw,560px)}
+.heroTxt{position:absolute;top:clamp(24px,5vw,64px);left:max(5vw,16px);max-width:min(30em,48%)}
+.year{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.heroTxt .year{color:var(--ink);font-size:15px}
+.year b{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--red)}
+.yearCard{background:var(--teal);color:light-dark(#fff,#141a12);border-radius:16px;padding:18px 20px;margin-bottom:24px}
+.yearCard span{display:block;font-size:14px;opacity:.85}
+.yearCard b{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1.2}
+.heroLogo{height:clamp(56px,8vw,100px);width:auto;margin-bottom:10px}
+.heroTxt h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.01em;margin-bottom:12px}
+.heroTxt p{font-size:clamp(16px,1.6vw,19px);color:var(--soft)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sample{font-size:13px;color:var(--soft);background:var(--peach2);text-align:center;padding:6px 16px;margin:0}
+.svc{background:var(--teal);color:#fff}
+.svc .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:20px 32px;padding:22px max(5vw,16px)}
+.svc b{display:block;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:22px}
+.svc span{opacity:.88;font-size:15px}
+:root[data-theme=dark] .svc,.svc{color:light-dark(#fff,#0e1a22)}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.beliefs{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.beliefs li{background:var(--peach2);border-radius:14px;padding:16px 18px}
+.beliefs b{display:block;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:18px;margin-bottom:2px}
+.verse{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(20px,2.4vw,26px);line-height:1.6;border-left:4px solid var(--red);padding-left:18px;margin:20px 0}
+.verse small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--soft);margin-top:6px}
+.times{background:var(--peach)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sched{list-style:none;margin:16px 0 0;padding:0}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.sched .day{font-size:14px;color:var(--soft);display:block}
+.sched .t{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:26px;font-weight:800;white-space:nowrap;line-height:1.2}
+.sched h3{font-size:19px;margin-bottom:2px}
+.sched p{margin:0;color:var(--soft);font-size:15px}
+.place{background:var(--card);border-radius:18px;padding:22px;align-self:start}
+.place .map{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:16px;background:var(--peach2)}
+.place dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.place dt{color:var(--soft);white-space:nowrap}
+.place dd{margin:0}
+.new{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:24px}
+.step{border:1px solid var(--line);border-radius:16px;padding:20px}
+.step svg{width:48px;height:48px;margin-bottom:8px}
+.min{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--peach)}
+.card .ic svg{width:30px;height:30px}
+.card .meta{font-size:14px;color:var(--teal);font-weight:500;margin-top:auto}
+.news{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.date{text-align:center;background:var(--peach);border-radius:12px;padding:8px 4px;line-height:1.1;align-self:start}
+.date b{display:block;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:26px}
+.date span{font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;color:var(--red);font-weight:700;margin-bottom:2px}
+.posts h3{font-size:18px;margin-bottom:4px}
+.posts p{margin:0;color:var(--soft);font-size:15px}
+.sermon{background:var(--teal);color:light-dark(#fff,#0e1a22);border-radius:18px;padding:24px;align-self:start}
+.sermon h3{font-size:22px;margin:6px 0}
+.sermon p{opacity:.9}
+.sermon .btn{background:light-dark(#fff,#0e1a22);color:var(--teal)}
+.contact{background:var(--peach2)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.clist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.clist li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px}
+.clist span{color:var(--soft)}
+form{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px}
+#msg{font-size:15px;color:var(--teal);min-height:1.5em;margin:0}
+footer{background:var(--near);color:light-dark(#e8f1ef,#cfd9d7)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding:28px max(5vw,16px);font-size:14px}
+footer a{color:inherit}
+@media(max-width:760px){.about,.tgrid,.news,.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.heroTxt{position:static;max-width:none;padding:24px 16px 8px}.hero{display:flex;flex-direction:column}.scene{height:240px;order:2}.links{width:100%}.sched li{grid-template-columns:5.5em minmax(0,1fr)}.sched .t{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.rays{animation:glow 6s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes glow{from{opacity:.35}to{opacity:.75}}}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.chip svg{width:28px;height:28px;flex:none}
+.chip:hover,.chip:focus-visible{border-color:var(--teal)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ev{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.ev li{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.ev li.past{opacity:.5}
+.ev h3{font-size:19px;margin-bottom:2px}
+.ev p{margin:0;color:var(--soft);font-size:15px}
+.ev .when{white-space:nowrap}
+.ev .left{font-size:14px;font-weight:700;color:var(--red);white-space:nowrap;text-align:right}
+.empty{color:var(--soft);padding:16px 0}
+.live{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.screen{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0e1a22;display:block;text-decoration:none}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.screen .badge{position:absolute;top:14px;left:14px;background:#d93025;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px}
+.screen .cap{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;font-weight:500;font-size:15px;text-shadow:0 1px 4px #0008}
+.next{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.25;margin:8px 0}
+.count{color:var(--red);font-weight:700}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:24px}
+.soc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}
+.soc:hover,.soc:focus-visible{border-color:var(--teal)}
+.soc svg{width:52px;height:52px}
+.soc b{display:block;font-size:17px}
+.soc span{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:24px}
+.unit{border-top:4px solid var(--teal);background:var(--card);border-radius:4px 4px 16px 16px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.unit .kind{font-size:13px;font-weight:700;color:var(--teal)}
+.unit p{color:var(--soft);font-size:15px;margin:0}
+.unit a{margin-top:auto;padding-top:8px;font-weight:500}
+@media(max-width:760px){.live{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ev li{grid-template-columns:4.2em minmax(0,1fr);padding:12px 14px}.ev .left{grid-column:2;text-align:left}}
+
+h1,h2{font-weight:900}
+.c0{--cb:#ead9c6;--ci:#984216}.c1{--cb:#d5dad0;--ci:#55604a}.c2{--cb:#cfd9dc;--ci:#46575d}.c3{--cb:#f1e8dc;--ci:#984216}.c4{--cb:#c3cab8;--ci:#4a5340}.c5{--cb:#bccacf;--ci:#3e4e54}
+.pastel{background:var(--cb)!important;color:#2f2a26!important;border-color:transparent!important;border-radius:24px!important}
+.pastel h3,.pastel .tag,.pastel .kind,.pastel b{color:var(--ci)}
+.pastel p,.pastel span:not(.tag):not(.kind):not(.left){color:#4f4842}
+.pastel .date{background:#ffffffaa}
+.pastel .date b{color:var(--ci)}
+.pastel .left{color:#2a2320}
+.pastel a{color:#2a2320}
+.svc{background:#f6c453!important;color:#2a2320!important}
+.svc b{color:#c7341a}
+.yearCard{background:#984216!important;color:#fff!important}
+.sermon,.screen{border-radius:24px}
+.btn{box-shadow:0 3px 0 color-mix(in srgb,var(--red) 55%,#000);color:light-dark(#fff,#1f1c1a)}
+.btn.ghost{box-shadow:none}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1f1c1a)}
+.chip{border-radius:999px}
+.unit{border-top:0}
+
+nav .wrap{flex-wrap:nowrap}
+.links{flex-wrap:nowrap}
+.brand span{white-space:nowrap}
+.burger{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--peach);display:grid;place-content:center;gap:5px;cursor:pointer}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.burger:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.menu{border-top:1px solid var(--line);background:var(--bg)}
+.menu .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:6px;padding:12px max(5vw,16px) 18px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:500;padding:12px 14px;border-radius:12px;background:var(--peach2)}
+.menu a:hover,.menu a:focus-visible{background:var(--peach)}
+@media(max-width:600px){.links{display:none}.brand span{font-size:18px}}
+
+.hero2{background:var(--peach2)}
+.h2grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.htxt h1{font-size:clamp(36px,5.4vw,64px);line-height:1.1;margin-bottom:14px}
+.htxt .year{font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:2px;padding:20px;min-height:150px;text-decoration:none;transition:transform .15s}
+.tile b{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin-top:auto}
+.tile .kind{font-size:14px;font-weight:700}
+.tile span:last-child{font-size:14px}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.h2grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.tile{padding:16px;min-height:128px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+h1,h2,h3,.tile b,.year b,.yearCard b,.date b,.sched .t,.next,.beliefs b,.brand,.svc b{font-weight:400!important}
+.heroTxt .year,.htxt .year{display:block;margin:6px 0 14px}
+.htxt .year{font-size:16px;font-weight:700;color:var(--soft)}
+.htxt .year b{display:block;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(48px,7.5vw,88px);line-height:1.05;color:var(--red);letter-spacing:.02em}
+.htxt h1{font-size:clamp(28px,3.6vw,40px)}
+
+/* type scale: 5 clear levels */
+h1,h2,h3,.tile b,.year b,.yearCard b,.date b,.sched .t,.next,.beliefs b,.brand{-webkit-text-stroke:var(--sw,.8px) currentColor;paint-order:stroke fill}
+.htxt .year b{--sw:2.2px;font-size:clamp(56px,8.5vw,100px)}
+.htxt h1{--sw:1.2px;font-size:clamp(30px,3.8vw,42px);margin-bottom:4px}
+h2{--sw:1.4px;font-size:clamp(34px,4.8vw,50px)!important;line-height:1.15;margin-bottom:10px!important;display:inline-block;background:linear-gradient(transparent 68%,color-mix(in srgb,#e4b892 70%,transparent) 68%);padding:0 4px}
+h3{--sw:.7px;font-size:clamp(20px,2vw,23px)!important;line-height:1.3}
+.tile b,.sched .t,.date b{--sw:1px}
+.tile b{font-size:clamp(26px,3vw,34px)}
+.yearCard b{--sw:1.4px}
+.beliefs b{--sw:.9px;font-size:22px}
+.next{--sw:1.2px}
+.brand{--sw:.6px;font-size:21px}
+.lead{font-size:18px!important;line-height:1.75;color:var(--soft);margin-bottom:8px}
+p,dd,.clist b{font-size:16px}
+.ev p,.unit p,.sched p,.soc span,.tile span:last-child{font-size:15px;font-weight:400}
+.tag,.kind,.sched .day,.htxt .year,.yearCard span{font-family:"Noto Sans TC",sans-serif;font-size:14px!important;font-weight:700!important;letter-spacing:.03em}
+.clist span,.place dt{font-weight:700;font-size:14px}
+.btn{font-size:16px;font-weight:700}
+
+/* no faux-bold strokes: keep glyphs crisp, hierarchy by size and colour */
+h1,h2,h3,.tile b,.year b,.yearCard b,.date b,.sched .t,.next,.beliefs b,.brand{-webkit-text-stroke:0!important}
+.htxt .year b{-webkit-text-stroke:.8px currentColor!important}
+.sched .day{white-space:nowrap}
+.sched li{grid-template-columns:9.5em minmax(0,1fr)!important}
+@media(max-width:600px){.sched li{grid-template-columns:7.5em minmax(0,1fr)!important}.sched .day{white-space:normal}}
+
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.htxt .year{margin-top:0}
+.htxt .year b{font-size:clamp(40px,5.6vw,64px)!important;-webkit-text-stroke:.5px currentColor!important}
+
+.brand{font-size:clamp(22px,2.4vw,28px)!important;gap:12px}
+.brand .lg{height:clamp(40px,4vw,52px)!important}
+@media(max-width:600px){.brand span{font-size:21px!important}.brand .lg{height:38px!important}}
+@media(max-width:380px){.brand span{font-size:18px!important}}
+
+.gives{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px;margin-top:22px}
+.give{padding:24px;display:flex;flex-direction:column;gap:6px}
+.give dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:10px 0 0;align-items:center}
+.give dt{font-size:14px;font-weight:700;color:#5a524b;white-space:nowrap}
+.give dd{margin:0;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acct{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ci)!important}
+.copy{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:#fffc;color:#2f2a26;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.givenote{margin-top:18px;font-size:14px;color:var(--soft);line-height:1.7}
+.givenote p{font-size:14px!important;margin:0 0 4px}
+
+.unit.hl{background:#984216;color:#fff;border-radius:24px;border:0}
+.unit.hl .kind,.unit.hl h3,.unit.hl p{color:#fff}
+.unit.hl .kind{opacity:.85}
+.unit.hl h3{font-size:clamp(24px,2.6vw,28px)!important}
+
+.scr{position:absolute;inset:0;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:clamp(14px,3vw,28px);background:radial-gradient(120% 90% at 20% 10%,#8d957e 0%,#5f7177 55%,#4f5a5e 100%);padding:20px}
+.scrLogo{grid-column:1/-1;justify-self:center;height:clamp(44px,9vw,84px);width:auto;opacity:.95}
+.play{width:clamp(52px,8vw,72px);aspect-ratio:1;border-radius:50%;background:#984216;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #0004;transition:transform .15s}
+.screen .play svg{position:static;inset:auto;width:46%;height:46%;margin-left:6%}
+.scrT{color:#f6f0e8;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(20px,3vw,30px);line-height:1.2}
+.scrT small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;opacity:.85;margin-top:4px}
+.screen:hover .play{transform:scale(1.07)}
+.screen .cap{display:none}
+@media(prefers-reduced-motion:reduce){.play{transition:none}}
+
+.subh{margin:26px 0 0;font-size:20px!important;color:var(--soft)}
+#unitIn,#unitOut{margin-top:12px}
+
+.pastor{display:flex;align-items:center;gap:clamp(16px,3vw,26px);background:var(--card);border-radius:24px;padding:clamp(18px,3vw,28px);margin-top:20px;border:1px solid var(--line)}
+.avatar{flex:none;width:clamp(76px,10vw,104px);aspect-ratio:1;border-radius:50%;background:#984216;color:#fff;display:grid;place-items:center;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(34px,4.5vw,46px)}
+.pastor .kind{display:block;color:var(--red)}
+.pastor b{display:block;font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.2;margin-top:2px}
+
+.c6{--cb:#ddb391;--ci:#7a3510}
+
+.unit .gdesc{font-size:16px!important;line-height:1.75;margin:4px 0 8px}
+.unit .gtime{font-size:15px!important;font-weight:700;margin-top:auto}
+
+.gform{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:14px;max-width:820px}
+.gform h3{font-size:24px!important}
+.gfsub{color:var(--soft);font-size:15px!important;margin:-6px 0 0}
+select{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;padding:0;flex:none;accent-color:var(--red)}
+.rcbox{display:grid;gap:14px;padding:16px;border-radius:16px;background:var(--peach2)}
+.gform .bad{border-color:#c0392b}
+.gmsg{font-size:15px!important;min-height:1.5em;margin:0;color:var(--teal)}
+.gmsg.err{color:#b03a2e}
+.gmsg.ok{background:var(--lime);padding:14px 16px;border-radius:14px;color:var(--ink)}
+
+.facts{display:grid;gap:10px;margin:12px 0 0}
+.facts div{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.facts dt{font-weight:700;font-size:14px;color:var(--red)}
+.facts dd{margin:0;font-size:16px}
+
+.h2grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+.htxt .lead{font-size:19px!important;margin:0}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.yearCard{background:transparent!important;color:var(--ink)!important;border:2px solid var(--red);border-radius:16px}
+.yearCard span{color:var(--soft);opacity:1!important}
+.yearCard b{color:var(--red)}
+
+.pg-hide{display:none!important}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);padding-block:28px!important}
+.pager a{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:48%;padding:14px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--red)}
+.pager small{font-size:13px;color:var(--soft)}
+.pager b{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:20px}
+.pager .nx{margin-left:auto;text-align:right}
+.links a[aria-current=page],.menu a[aria-current=page]{background:var(--peach);color:var(--red)}
+
+.unit .gtime{white-space:pre-line}
+</style>
+</head>
+<body>
+<nav aria-label="主選單"><div class="wrap">
+  <a class="brand" href="#top" aria-label="新生命靈糧堂 首頁"><img class="lg lgD" src="logo.png" alt="NLCC"><img class="lg lgL" src="logo-light.png" alt="" aria-hidden="true"><span>高雄新生命靈糧堂</span></a>
+  <div class="links"><a href="#about">關於我們</a><a href="#events">近期活動</a><a href="#contact">聯絡與交通</a></div>
+  <button class="burger" id="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<div class="menu" id="menu" hidden><div class="wrap">
+  <a href="#top">首頁</a><a href="#about">關於我們</a><a href="#events">近期活動</a><a href="#meet">聚會小組</a><a href="#live">線上直播</a><a href="#units">事工與相關單位</a><a href="#give">奉獻資訊</a><a href="#contact">聯絡與交通</a><a href="#social">社群媒體</a>
+</div></div>
+</nav>
+
+
+<header class="hero2 band" id="top"><div class="wrap h2grid">
+  <div class="htxt">
+    <h1 class="sr">高雄新生命靈糧堂</h1>
+  </div>
+  <div class="tiles">
+    <a class="tile pastel c0" href="#meet"><span class="kind">主日崇拜</span><b>週日 10:00</b><span>10:00–12:00</span></a>
+    <a class="tile pastel c1" href="#contact"><span class="kind">聚會地點</span><b>B1 副堂</b><span>高雄市三民區喜峰街 9 號 B1</span></a>
+    <a class="tile pastel c4" href="#live"><span class="kind">線上直播</span><b id="tLive">每週日</b><span id="tLive2">YouTube 頻道</span></a>
+    <a class="tile pastel c5" href="#events"><span class="kind">下一個活動</span><b id="tEv">近期活動</b><span id="tEv2"></span></a>
+  </div>
+</div></header>
+
+
+<section class="band" id="about" style="background:var(--blue)"><div class="wrap about">
+  <div>
+    <h2>關於我們</h2>
+    <p class="lead">高雄新生命靈糧堂隸屬靈糧全球使徒性網絡，由陳依婷牧師於 2016 年開拓，是一間強調以福音為中心、整體氣氛親切、著重生命建造與社區關懷的中小型教會。</p>
+    <h3 class="subh" style="margin-top:40px">教會背景與氛圍</h3>
+    <dl class="facts">
+      <div><dt>開拓</dt><dd>2016 年由陳依婷牧師一個人到高雄開拓</dd></div>
+      <div><dt>宗派</dt><dd>靈糧全球使徒性網絡</dd></div>
+      <div><dt>氛圍</dt><dd>凝聚力強，溫暖、接納且充滿喜樂</dd></div>
+    </dl>
+    <div class="pastor">
+      <div><span class="kind">主任牧師</span><b>陳依婷 牧師</b></div>
+    </div>
+  </div>
+  <div>
+    <div class="yearCard"><span>2027 年度異象</span><b>愛神愛人</b></div>
+    <h3 style="margin-bottom:12px">我們的異象</h3>
+    <ul class="beliefs"><li class="pastel c6"><b>以健康為底</b></li><li class="pastel c4"><b>以生命佈道</b></li><li class="pastel c5"><b>建立一支末世收割的軍隊</b></li></ul>
+  </div>
+</div></section>
+
+<section class="band" id="events"><div class="wrap">
+  <h2>近期活動</h2>
+  <p class="lead" id="evLead">本月活動，依日期排列。</p>
+  <div class="filters" id="filters" role="group" aria-label="活動分類"></div>
+  <ul class="ev" id="ev"></ul>
+  <button type="button" class="btn ghost" id="evMore" style="margin-top:18px">查看之後的活動</button>
+</div></section>
+
+<section class="band" id="meet" style="background:var(--lime)"><div class="wrap tgrid">
+  <div>
+    <h2>聚會時間</h2>
+    <p class="lead">主日崇拜與禱告會，歡迎一起來。</p>
+    <ul class="sched" id="sched"></ul>
+  </div>
+  <div>
+    <h2>小組</h2>
+    <p class="lead">在小組裡被認識、被關心，一起成長。</p>
+    <div class="units" id="groups" style="grid-template-columns:minmax(0,1fr);margin-top:16px"></div>
+  </div>
+</div></section>
+
+<section class="band" id="live" style="background:var(--pink)"><div class="wrap live">
+  <a class="screen" id="screen" aria-label="前往 YouTube 觀看主日崇拜直播" href="https://www.youtube.com/channel/UCNf5oubLP8iS5fuVGGjxSaQ/live" target="_blank" rel="noopener">
+    <span class="scr">
+      <img src="logo-light.png" alt="" class="scrLogo">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <span class="scrT">主日崇拜直播<small>每週日 10:00</small></span>
+    </span>
+    <span class="badge">直播</span>
+    <span class="cap">主日崇拜線上直播｜YouTube 頻道</span>
+  </a>
+  <div>
+    <h2>線上直播</h2>
+    <p>下一場直播</p>
+    <p class="next" id="nextLive"></p>
+    <p class="count" id="countLive"></p>
+    <p style="color:var(--soft)">每週日 10:00 主日崇拜線上直播，結束後可回看完整影片。</p>
+    <div class="cta"><a class="btn" href="https://www.youtube.com/channel/UCNf5oubLP8iS5fuVGGjxSaQ/live" target="_blank" rel="noopener">前往直播頻道</a><a class="btn ghost" href="https://www.youtube.com/channel/UCNf5oubLP8iS5fuVGGjxSaQ/streams" target="_blank" rel="noopener">過往直播影片</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="units" style="background:var(--peach)"><div class="wrap">
+  <h2>事工與相關單位</h2>
+  <h3 class="subh">教會事工</h3>
+  <div class="units" id="unitIn"></div>
+  <h3 class="subh">相關單位</h3>
+  <div class="units" id="unitOut"></div>
+</div></section>
+
+<section class="band" id="give" style="background:var(--lime)"><div class="wrap">
+  <h2>奉獻資訊</h2>
+  <p class="lead">歡迎透過 ATM 或網路銀行轉帳奉獻。點「複製」即可複製帳號。</p>
+  <div class="gives">
+    <article class="give pastel c0">
+      <span class="kind">教會奉獻</span>
+      <h3>華南商業銀行 東苓分行</h3>
+      <dl><dt>銀行代號</dt><dd>008</dd><dt>帳號</dt><dd><span class="acct">701100089401</span><button type="button" class="copy" data-v="701100089401">複製</button></dd><dt>戶名</dt><dd>社團法人高雄市新生命靈糧關懷協會</dd></dl>
+    </article>
+    <article class="give pastel c2">
+      <span class="kind">宣教奉獻</span>
+      <h3>合作金庫銀行 九如分行</h3>
+      <dl><dt>銀行代號</dt><dd>006</dd><dt>帳號</dt><dd><span class="acct">5285717668246</span><button type="button" class="copy" data-v="5285717668246">複製</button></dd><dt>戶名</dt><dd>社團法人高雄市新生命靈糧關懷協會</dd></dl>
+    </article>
+  </div>
+  <div class="givenote">
+    <p>匯款後請告知教會財務同工：您的姓名、奉獻金額、轉帳帳號後五碼。</p>
+    <p>如需開立收據，請另外告知：電話、收信地址、收據抬頭。</p>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <h2>聯絡與交通</h2>
+    <p class="lead">有任何問題、代禱需要，或想認識小組，都歡迎與我們聯繫。</p>
+    <ul class="clist">
+      <li><span>地址</span><b>高雄市三民區德行里喜峰街 9 號 B1（副堂）</b></li>
+      <li><span>主日</span><b>週日 10:00–12:00</b></li>
+      <li><span>電話</span><b><a href="tel:+88677261480">(07) 726-1480</a></b></li>
+      <li><span>Email</span><b><a href="mailto:nlcc.kaohsiung@gmail.com">nlcc.kaohsiung@gmail.com</a></b></li>
+    </ul>
+  </div>
+  <div class="place">
+    <svg class="map" viewBox="0 0 400 220" aria-label="教會位置示意圖" role="img">
+      <rect width="400" height="220" fill="var(--peach2)"/>
+      <path d="M0 150H400M120 0V220M300 0V220" stroke="var(--line)" stroke-width="18"/>
+      <path d="M0 60C120 70 220 40 400 70" stroke="var(--far)" stroke-width="10" fill="none" opacity=".7"/>
+      <rect x="140" y="80" width="60" height="50" rx="6" fill="var(--far)" opacity=".5"/>
+      
+      <path d="M210 128c0-18 12-28 26-28s26 10 26 28c0 16-26 40-26 40s-26-24-26-40z" fill="var(--red)"/><circle cx="236" cy="128" r="9" fill="#fff"/>
+      <text x="20" y="140" font-size="14" fill="var(--soft)">喜峰街</text><text x="268" y="125" font-size="14" fill="var(--ink)">9 號</text>
+    </svg>
+    <dl>
+      <dt>地址</dt><dd>高雄市三民區德行里喜峰街 9 號 B1</dd>
+      <dt>聚會</dt><dd>B1 副堂</dd>
+      <dt>捷運</dt><dd>紅線 高雄車站（R11），往九如二路、站西路方向的出口出站，步行約 5 分鐘</dd>
+    </dl>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E4%B8%89%E6%B0%91%E5%8D%80%E5%96%9C%E5%B3%B0%E8%A1%979%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟</a></p>
+  </div>
+</div></section>
+
+<section class="band" id="social"><div class="wrap">
+  <h2>社群媒體</h2>
+  <p class="lead">追蹤我們，第一時間收到活動消息與每週代禱事項。</p>
+  <div class="social" id="soc"></div>
+</div></section>
+
+<nav class="pager band" id="pager" aria-label="換頁"></nav>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> 高雄新生命靈糧堂　高雄市三民區喜峰街 9 號 B1</span>
+  <span id="footSoc"></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 社群連結：把 url 換成教會實際帳號 */
+const social=[
+ {k:"yt",name:"YouTube",handle:"直播與講道影片",url:"https://www.youtube.com/channel/UCNf5oubLP8iS5fuVGGjxSaQ",c:"#d93025"},
+ {k:"fb",name:"Facebook",handle:"活動公告與相簿",url:"https://www.facebook.com/NLCC.Kaohsiung",c:"#1877f2"},
+ {k:"ig",name:"Instagram",handle:"@newlifecc.kh",url:"https://www.instagram.com/newlifecc.kh/",c:"#c13584"}
+];
+const glyph={
+ yt:'<rect x="9" y="15" width="34" height="22" rx="6" fill="#fff"/><path d="M23 21v10l9-5z" fill="C"/>',
+ fb:'<path d="M28 42V28h5l1-6h-6v-4c0-2 1-3 3-3h3v-5h-5c-5 0-7 3-7 7v5h-5v6h5v14z" fill="#fff"/>',
+ ig:'<rect x="13" y="13" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="26" cy="26" r="6" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="33.5" cy="18.5" r="2" fill="#fff"/>',
+ line:'<path d="M26 13c-8 0-14 5-14 11 0 5 4 9 10 10l-1 5 6-4c7-1 13-5 13-11 0-6-6-11-14-11z" fill="#fff"/>',
+ pod:'<circle cx="26" cy="22" r="5" fill="#fff"/><path d="M23 30h6l-1 11h-4z" fill="#fff"/><path d="M17 31a12 12 0 1 1 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+};
+const icon=s=>`<svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="${s.c}"/>${glyph[s.k].replace('C',s.c)}</svg>`;
+$('soc').innerHTML=social.map(s=>`<a class="soc pastel c${social.indexOf(s)%6}" href="${esc(s.url)}" target="_blank" rel="noopener">${icon(s)}<div><b>${esc(s.name)}</b><span>${esc(s.handle)}</span></div></a>`).join('');
+$('footSoc').innerHTML=social.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('　');
+
+/* 活動：日期用 年-月-日 */
+const events=[
+ ["2026-12-13","10:00","主日","聖誕主日","B1 副堂"],
+ ["2026-12-25","17:00","外展","聖誕嘉年華","中央公園"],
+ ["2026-12-31","20:00","禱告會","［想祢］跨年禱告會","B1 副堂"],
+ ["2027-01-31","","主日","野外禮拜","時間地點另行公布"],
+ ["2027-03-01","","禱告會","21 天禁食禱告","3/1–3/20","2027-03-20"],
+ ["2027-03-27","10:00–22:00","禱告會","嚴肅會","高雄國家體育館"],
+ ["2027-03-28","10:00–12:00","主日","復活節主日","B1 副堂"]
+];
+const wd="日一二三四五六";
+const today=new Date();today.setHours(0,0,0,0);
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const cats=["全部","主日","禱告會","外展","活動","宣教"];
+let cat="全部";
+const md=d=>`${d.getMonth()+1}/${d.getDate()}（${wd[d.getDay()]}）`;
+let showAll=false;
+const mStart=new Date(today.getFullYear(),today.getMonth(),1),mEnd=new Date(today.getFullYear(),today.getMonth()+1,0);
+const renderEv=()=>{
+ $('evLead').textContent=showAll?'本月與之後的活動，依日期排列。':`${today.getMonth()+1} 月活動，依日期排列。`;
+ $('evMore').textContent=showAll?`只看 ${today.getMonth()+1} 月活動`:'查看之後的活動';
+ const list=events.map(e=>({e,d:parse(e[0]),end:parse(e[5]||e[0])})).filter(x=>cat==="全部"||x.e[2]===cat).filter(x=>showAll?x.end>=mStart:(x.d<=mEnd&&x.end>=mStart))
+  .sort((a,b)=>((a.end<today)-(b.end<today))||(a.d-b.d));
+ $('ev').innerHTML=list.length?list.map(({e,d,end},i)=>{
+  const n=Math.round((d-today)/864e5),past=end<today,on=!past&&d<=today&&e[5];
+  const left=past?"已結束":on?"進行中":n===0?"今天":n===1?"明天":`還有 ${n} 天`;
+  const when=(e[5]?`${md(d)} – ${md(end)}`:md(d))+(e[1]?` ${esc(e[1])}`:'');
+  const note=e[5]?'':esc(e[4]);
+  return `<li class="pastel c${i%6} ${past?'past':''}"><div class="date"><b>${d.getDate()}</b><span>${d.getMonth()+1} 月</span></div><div><span class="tag">${esc(e[2])}</span><h3>${esc(e[3])}</h3><p><span class="when">${when}</span>${note?'　'+note:''}</p></div><span class="left">${left}</span></li>`}).join(''):`<li class="empty">${showAll?'這個分類目前沒有活動。':'本月這個分類沒有活動，可以點下方查看之後的活動。'}</li>`;
+ $('filters').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+};
+$('evMore').addEventListener('click',()=>{showAll=!showAll;renderEv()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderEv()});
+renderEv();
+
+/* 下一場直播：每週日 10:00，若有特別崇拜（如聖誕夜）也列入 */
+const lives=[];
+events.filter(e=>e[2]==="主日"&&e[1].includes(':')).forEach(e=>{const d=parse(e[0]);const[h,m]=e[1].slice(0,5).split(':');d.setHours(+h,+m);lives.push([d,e[3]])});
+for(let i=0;i<8;i++){const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()+((7-d.getDay())%7)+i*7);if(!lives.some(([x])=>+x===+d))lives.push([d,"主日崇拜"])}
+const now=new Date();
+const nx=lives.filter(([d])=>d.getTime()+120*6e4>now).sort((a,b)=>a[0]-b[0])[0];
+if(nx){const[d,t]=nx;const mins=Math.round((d-now)/6e4);
+ $('nextLive').textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日（週${wd[d.getDay()]}）${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}　${t}`;
+ $('countLive').textContent=mins<=0?"正在直播中":mins<60?`${mins} 分鐘後開始`:mins<1440?`約 ${Math.round(mins/60)} 小時後開始`:`${Math.ceil(mins/1440)} 天後開始`;}
+
+
+if(nx){const[d,t]=nx;$('tLive').textContent=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;$('tLive2').textContent=t;}
+const up=events.map(e=>({e,d:parse(e[0]),end:parse(e[5]||e[0])})).filter(x=>x.end>=today).sort((a,b)=>a.d-b.d)[0];
+if(up){$('tEv').textContent=up.e[3];$('tEv2').textContent=`${up.d.getMonth()+1}/${up.d.getDate()}（${wd[up.d.getDay()]}）${up.e[1]||''}`;}
+const sched=[
+ ["每週日","10:00","主日崇拜","10:00–12:00｜教會 B1 副堂"],
+ ["每週二","19:00","禱告會","19:00–20:00｜高雄禱告殿場次"],
+ ["每週三","19:00","禱告會","19:00–20:15｜高雄禱告殿場次"],
+ ["週四（每月一次）","19:00","豐盛禱告會","19:00–20:00｜教會場次"]
+];
+const groups=[["青青小組","13:30–15:00｜B1 副堂\n每月第四、五週休息",1,"連結這世代青年，不只與神有親密關係，也與肢體彼此守望，一同奔跑神的道路。"],["夫妻小組","13:30–15:00｜5 樓禱告室\n每月第四、五週休息",0,"夫妻們彼此分享，學習在神裡面與另一半建立親密關係，並從聖經中學習如何培養屬神的下一代。"],["週五小組","週五晚上（每月一次）｜教育樓二樓大教室｜一家一菜"]];
+$('groups').innerHTML=groups.map(([n,p,h,d],i)=>`<article class="unit ${h?'hl':`pastel c${(i+1)%6}`}"><span class="kind">小組</span><h3>${esc(n)}</h3>${d?`<p class="gdesc">${esc(d)}</p>`:''}<p class="gtime">${esc(p)}</p></article>`).join('');
+$('sched').innerHTML=sched.map(([d,t,n,p])=>`<li><div><span class="day">${d}</span><span class="t">${t}</span></div><div><h3>${n}</h3><p>${p}</p></div></li>`).join('');
+
+/* 相關單位 */
+const units=[
+ ["事工","希望弦樂團","教會的弦樂事工。","https://www.instagram.com/stringofhope.tw/","Instagram @stringofhope.tw"],
+ ["相關單位","高雄禱告殿 KHOP","城市的禱告殿，興起晝夜不止息的禱告。","https://www.instagram.com/khop247_tw/","Instagram @khop247_tw"]
+];
+const uCard=([k,n,p,u,ul],i)=>`<article class="unit pastel c${(i+3)%6}"><span class="kind">${esc(k)}</span><h3>${esc(n)}</h3><p>${esc(p)}</p>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(ul)}</a>`:'<a href="#units">網站連結待提供</a>'}</article>`;
+$('unitIn').innerHTML=units.filter(u=>u[0]==='事工').map(uCard).join('');
+$('unitOut').innerHTML=units.filter(u=>u[0]!=='事工').map((u,i)=>uCard(u,i+2)).join('');
+
+$('yr').textContent=new Date().getFullYear();
+{
+const PAGES=[["top","首頁",["top","live"]],["about","關於我們",["about","units"]],["events","近期活動",["events"]],["meet","聚會小組",["meet"]],["give","奉獻資訊",["give"]],["contact","聯絡與交通",["contact","social"]]];
+const blocks=[...document.querySelectorAll('header.hero2,main section.band,body>section.band')];
+const pageOf=id=>PAGES.find(p=>p[2].includes(id))||PAGES[0];
+const route=()=>{
+ const id=(location.hash||'#top').slice(1);
+ const pg=pageOf(id);
+ blocks.forEach(b=>b.classList.toggle('pg-hide',!pg[2].includes(b.id)));
+ document.querySelectorAll('.links a,.menu a').forEach(a=>{const t=a.getAttribute('href').slice(1);if(pageOf(t)===pg&&t===pg[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const k=PAGES.indexOf(pg),pv=PAGES[k-1],nx=PAGES[k+1];
+ $('pager').innerHTML=(pv?`<a href="#${pv[0]}"><small>上一頁</small><b>← ${pv[1]}</b></a>`:'')+(nx?`<a class="nx" href="#${nx[0]}"><small>下一頁</small><b>${nx[1]} →</b></a>`:'');
+ requestAnimationFrame(()=>{const el=document.getElementById(id);if(el&&id!==pg[2][0])el.scrollIntoView();else window.scrollTo(0,0)});
+};
+window.addEventListener('hashchange',route);route();
+}
+
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const v=b.dataset.v;let ok=false;
+ try{await navigator.clipboard.writeText(v);ok=true}catch(e){}
+ b.textContent=ok?'已複製':'請長按帳號複製';setTimeout(()=>b.textContent='複製',1800);
+}));
+
+const bg=$('burger'),menu=$('menu');
+const setMenu=o=>{menu.hidden=!o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'關閉選單':'開啟選單')};
+bg.addEventListener('click',()=>setMenu(menu.hidden));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);bg.focus()}});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('nav'))setMenu(false)});
+
+}
+</script>
+</body>
+</html>
